@@ -1,0 +1,32 @@
+{
+    "name": "atwx/silverstripe-restapi",
+    "description": "JSON APIs and MCP endpoints for Silverstripe apps: hashed personal API tokens, bearer auth, a JSON controller base and an MCP server.",
+    "type": "silverstripe-vendormodule",
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Andy Adiwidjaja",
+            "email": "mail@adiwidjaja.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "silverstripe/framework": "^6"
+    },
+    "suggest": {
+        "atwx/silverstripe-tenancy": "Binds tokens to a tenant and resolves the tenant from the token"
+    },
+    "autoload": {
+        "psr-4": {
+            "Atwx\\RestApi\\": "src/",
+            "Atwx\\RestApi\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
