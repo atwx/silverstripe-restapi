@@ -1,0 +1,17 @@
+---
+Name: atwx-restapi-tenancy
+After:
+  - '#atwx-tenancy'
+Only:
+  classexists: 'Atwx\Tenancy\Model\Tenant'
+---
+Atwx\RestApi\Model\ApiToken:
+  extensions:
+    - Atwx\RestApi\Tenancy\TenantTokenExtension
+Atwx\RestApi\ApiAuth:
+  extensions:
+    - Atwx\RestApi\Tenancy\ApiAuthTenancyExtension
+# Appended after the module's host and session strategies.
+Atwx\Tenancy\TenantResolver:
+  strategies:
+    - Atwx\RestApi\Tenancy\ApiTokenStrategy

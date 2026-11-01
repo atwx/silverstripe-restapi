@@ -1,0 +1,12 @@
+en:
+  Atwx\RestApi\Model\ApiToken:
+    PLURALNAME: 'API tokens'
+    PLURALS:
+      one: 'An API token'
+      other: '{count} API tokens'
+    SINGULARNAME: 'API token'
+    SUMMARY_LABEL: Label
+    SUMMARY_LAST_USED: 'Last used'
+    SUMMARY_MEMBER: Person
+  Atwx\RestApi\Tenancy\TenantTokenExtension:
+    SUMMARY_TENANT: Tenant
