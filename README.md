@@ -10,6 +10,9 @@ Building blocks for JSON APIs and MCP endpoints in Silverstripe 6 apps:
 - `FindsRecords`: load records by ID, invisible ones are reported as missing.
 - `Mcp\McpController`: Model Context Protocol endpoint (Streamable HTTP, JSON
   responses) with tools from a `ToolProvider`.
+- `OAuth\OAuthServer`: OAuth 2.1 for MCP clients (Mistral, claude.ai, …):
+  discovery documents, dynamic client registration, authorization code with
+  PKCE, consent page. The token is an ordinary `ApiToken`. Off by default.
 - `sake tasks:create-api-token --email=… --label=… [--scopes=…] [--expires=…] [--tenant=…]`
 
 With [`atwx/silverstripe-tenancy`](https://github.com/atwx/silverstripe-tenancy)
@@ -64,6 +67,35 @@ Connect Claude Code:
 ```sh
 claude mcp add --transport http myapp https://<host>/mcp --header "Authorization: Bearer app_…"
 ```
+
+## OAuth for MCP clients
+
+```yaml
+Atwx\RestApi\OAuth\OAuthServer:
+  enabled: true
+  app_name: 'myapp'        # shown on the consent page
+  resource_path: 'mcp'     # path of the MCP endpoint
+```
+
+Endpoints: `/.well-known/oauth-protected-resource[/mcp]` (RFC 9728),
+`/.well-known/oauth-authorization-server` (RFC 8414), `/oauth/register`
+(RFC 7591), `/oauth/authorize` (login, then consent), `/oauth/token`. The 401 of
+the MCP endpoint names the resource metadata in `WWW-Authenticate`, so a client
+only needs the MCP address.
+
+- Codes live ten minutes, are used once and need PKCE (S256).
+- Redirect URIs: https, loopback http (any port) or reverse-domain schemes.
+- The token is an `ApiToken` labelled with the program's name and linked to its
+  `OAuthClient`; no expiry, no refresh token. Connecting the same program again
+  replaces its token. Revoke it like any token.
+- With tenancy, the program is connected to the tenant of the host and only its
+  members may agree.
+- Hooks on `OAuthServer`: `updateCanAuthorize(Member, &$can)`,
+  `updateTokenFields(&$fields)`, `updateConsentData(&$data)`,
+  `updateOrigin($request, &$origin)`. Override the template
+  `Atwx/RestApi/OAuth/Consent.ss` to brand the consent page.
+- The consent buttons are links with a one-time value from the session, as a
+  `form-action 'self'` CSP blocks redirects after a form post.
 
 ## Tests
 

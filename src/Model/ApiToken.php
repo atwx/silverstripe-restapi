@@ -23,7 +23,9 @@ use SilverStripe\Security\Member;
  * @property ?string $ExpiresAt
  * @property ?string $LastUsedAt
  * @property int $MemberID
+ * @property int $OAuthClientID
  * @method Member Member()
+ * @method \Atwx\RestApi\OAuth\OAuthClient OAuthClient()
  */
 class ApiToken extends DataObject
 {
@@ -49,6 +51,8 @@ class ApiToken extends DataObject
 
     private static array $has_one = [
         'Member' => Member::class,
+        // Set for tokens a program obtained by OAuth (one per program and member).
+        'OAuthClient' => \Atwx\RestApi\OAuth\OAuthClient::class,
     ];
 
     private static array $indexes = [

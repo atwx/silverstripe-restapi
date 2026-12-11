@@ -10,3 +10,16 @@ en:
     SUMMARY_MEMBER: Person
   Atwx\RestApi\Tenancy\TenantTokenExtension:
     SUMMARY_TENANT: Tenant
+  Atwx\RestApi\OAuth\OAuthController:
+    EXPIRED: 'This request has expired. Please start connecting again in the program.'
+    NOT_ALLOWED: 'Your account cannot connect programs here.'
+  Atwx\RestApi\OAuth\Consent:
+    ALLOW: Allow
+    DENY: Cancel
+    ERROR_TITLE: 'Connection not possible'
+    HEADING: '{client} wants to access {app}'
+    INTRO: 'The program can then read and change everything you may see and change, in your name.'
+    INTRO_CONTEXT: 'The program can then read and change everything you may see and change in {context}, in your name.'
+    REVOKE: 'You can remove the access at any time in your account under the access tokens.'
+    TITLE: 'Connect {client}'
+    WHO: 'Signed in as {name} ({email}). The program returns to {host}. Only agree if you started connecting it yourself.'

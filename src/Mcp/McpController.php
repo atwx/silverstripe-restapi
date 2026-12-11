@@ -65,8 +65,11 @@ class McpController extends Controller
         }
         $member = $this->authenticate($request);
         if (!$member) {
+            // With OAuth on, the header tells clients where to sign in (RFC 9728).
+            $server = \Atwx\RestApi\OAuth\OAuthServer::singleton();
+            $challenge = $server->enabled() ? sprintf('Bearer resource_metadata="%s"', $server->resourceMetadataUrl($request)) : 'Bearer';
             return $this->json($this->errorBody(null, -32001, 'A valid bearer token is required.'), 401)
-                ->addHeader('WWW-Authenticate', 'Bearer');
+                ->addHeader('WWW-Authenticate', $challenge);
         }
 
         $payload = json_decode((string) $request->getBody(), true);

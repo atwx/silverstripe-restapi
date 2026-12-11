@@ -10,3 +10,16 @@ de:
     SUMMARY_MEMBER: Person
   Atwx\RestApi\Tenancy\TenantTokenExtension:
     SUMMARY_TENANT: Mandant
+  Atwx\RestApi\OAuth\OAuthController:
+    EXPIRED: 'Diese Anfrage ist abgelaufen. Bitte starte das Verbinden im Programm noch einmal.'
+    NOT_ALLOWED: 'Dein Konto kann hier keine Programme verbinden.'
+  Atwx\RestApi\OAuth\Consent:
+    ALLOW: Erlauben
+    DENY: Abbrechen
+    ERROR_TITLE: 'Verbinden nicht möglich'
+    HEADING: '{client} möchte auf {app} zugreifen'
+    INTRO: 'Das Programm kann dann alles lesen und ändern, was du sehen und ändern darfst, in deinem Namen.'
+    INTRO_CONTEXT: 'Das Programm kann dann in {context} alles lesen und ändern, was du sehen und ändern darfst, in deinem Namen.'
+    REVOKE: 'Du kannst den Zugriff jederzeit in deinem Konto bei den Zugängen (API-Tokens) entfernen.'
+    TITLE: '{client} verbinden'
+    WHO: 'Angemeldet als {name} ({email}). Das Programm kehrt zu {host} zurück. Stimme nur zu, wenn du das Verbinden selbst gestartet hast.'
