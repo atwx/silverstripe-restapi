@@ -15,3 +15,18 @@ Atwx\RestApi\ApiAuth:
 Atwx\Tenancy\TenantResolver:
   strategies:
     - Atwx\RestApi\Tenancy\ApiTokenStrategy
+---
+Name: atwx-restapi-oauth
+---
+SilverStripe\Control\Director:
+  rules:
+    '.well-known': 'Atwx\RestApi\OAuth\WellKnownController'
+    'oauth': 'Atwx\RestApi\OAuth\OAuthController'
+---
+Name: atwx-restapi-oauth-tenancy
+Only:
+  classexists: 'Atwx\Tenancy\Model\Tenant'
+---
+Atwx\RestApi\OAuth\OAuthServer:
+  extensions:
+    - Atwx\RestApi\OAuth\OAuthTenancyExtension
