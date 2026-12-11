@@ -47,6 +47,18 @@ class OAuthServer
 
     private static int $code_lifetime = 600;
 
+    /**
+     * Path of the OAuth endpoints (register, authorize, token). Not "oauth",
+     * where bigfork/silverstripe-oauth has its sign-in callback. Clients find
+     * the endpoints in the metadata; change it together with the route.
+     */
+    private static string $endpoint_path = 'mcp-oauth';
+
+    public function endpoint(string $action, ?HTTPRequest $request = null): string
+    {
+        return ($request ? $this->origin($request) : '') . '/' . trim((string) static::config()->get('endpoint_path'), '/') . '/' . $action;
+    }
+
     public function enabled(): bool
     {
         return (bool) static::config()->get('enabled');
@@ -95,9 +107,9 @@ class OAuthServer
         $origin = $this->origin($request);
         return [
             'issuer' => $origin,
-            'authorization_endpoint' => $origin . '/oauth/authorize',
-            'token_endpoint' => $origin . '/oauth/token',
-            'registration_endpoint' => $origin . '/oauth/register',
+            'authorization_endpoint' => $this->endpoint('authorize', $request),
+            'token_endpoint' => $this->endpoint('token', $request),
+            'registration_endpoint' => $this->endpoint('register', $request),
             'response_types_supported' => ['code'],
             'grant_types_supported' => ['authorization_code'],
             'code_challenge_methods_supported' => ['S256'],

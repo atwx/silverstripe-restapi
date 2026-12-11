@@ -115,14 +115,14 @@ class OAuthController extends Controller
             return $this->fail($e, $request);
         }
         if (!$member) {
-            return $this->redirect(Security::login_url() . '?BackURL=' . rawurlencode('/oauth/authorize?' . http_build_query($params)));
+            return $this->redirect(Security::login_url() . '?BackURL=' . rawurlencode($server->endpoint('authorize') . '?' . http_build_query($params)));
         }
         if (!$server->canAuthorize($member)) {
             return $this->page(['Error' => _t(self::class . '.NOT_ALLOWED', 'Your account cannot connect programs here.')], 403);
         }
         $nonce = bin2hex(random_bytes(16));
         $session->set(self::SESSION . '.' . $nonce, ['params' => $params, 'member' => (int) $member->ID]);
-        $base = '/oauth/authorize?consent=' . $nonce;
+        $base = $server->endpoint('authorize') . '?consent=' . $nonce;
         return $this->page($server->consentData($authorization['client'], $member) + [
             'AllowLink' => $base . '&decision=allow',
             'DenyLink' => $base . '&decision=deny',

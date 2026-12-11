@@ -78,8 +78,10 @@ Atwx\RestApi\OAuth\OAuthServer:
 ```
 
 Endpoints: `/.well-known/oauth-protected-resource[/mcp]` (RFC 9728),
-`/.well-known/oauth-authorization-server` (RFC 8414), `/oauth/register`
-(RFC 7591), `/oauth/authorize` (login, then consent), `/oauth/token`. The 401 of
+`/.well-known/oauth-authorization-server` (RFC 8414), `/mcp-oauth/register`
+(RFC 7591), `/mcp-oauth/authorize` (login, then consent), `/mcp-oauth/token`.
+Not under `/oauth`, where `bigfork/silverstripe-oauth` (sign-in with Google &
+co.) has its callback. The 401 of
 the MCP endpoint names the resource metadata in `WWW-Authenticate`, so a client
 only needs the MCP address.
 

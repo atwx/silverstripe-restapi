@@ -21,7 +21,9 @@ Name: atwx-restapi-oauth
 SilverStripe\Control\Director:
   rules:
     '.well-known': 'Atwx\RestApi\OAuth\WellKnownController'
-    'oauth': 'Atwx\RestApi\OAuth\OAuthController'
+    # Not /oauth: bigfork/silverstripe-oauth (sign-in with Google & co.)
+    # has /oauth/authenticate and /oauth/callback there.
+    'mcp-oauth': 'Atwx\RestApi\OAuth\OAuthController'
 ---
 Name: atwx-restapi-oauth-tenancy
 Only:

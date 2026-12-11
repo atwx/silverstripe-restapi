@@ -7,6 +7,7 @@ namespace Atwx\RestApi\Tests;
 use Atwx\RestApi\ApiAuth;
 use Atwx\RestApi\Model\ApiToken;
 use Atwx\RestApi\OAuth\OAuthClient;
+use Atwx\RestApi\OAuth\OAuthController;
 use Atwx\RestApi\OAuth\OAuthException;
 use Atwx\RestApi\OAuth\OAuthServer;
 use SilverStripe\Control\HTTPRequest;
@@ -57,7 +58,7 @@ class OAuthTest extends SapphireTest
 
     private function request(): HTTPRequest
     {
-        $request = new HTTPRequest('GET', '/oauth/authorize');
+        $request = new HTTPRequest('GET', '/mcp-oauth/authorize');
         $request->addHeader('Host', 'app.example.org');
         return $request;
     }
@@ -82,9 +83,22 @@ class OAuthTest extends SapphireTest
         $request = $this->request();
         $this->assertStringEndsWith('://app.example.org/mcp', $server->resourceMetadata($request)['resource']);
         $metadata = $server->serverMetadata($request);
-        $this->assertStringEndsWith('/oauth/token', $metadata['token_endpoint']);
+        $this->assertStringEndsWith('://app.example.org/mcp-oauth/token', $metadata['token_endpoint']);
         $this->assertSame(['S256'], $metadata['code_challenge_methods_supported']);
         $this->assertStringEndsWith('/.well-known/oauth-protected-resource/mcp', $server->resourceMetadataUrl($request));
+    }
+
+    public function testLeavesOauthToTheSignInModule(): void
+    {
+        // bigfork/silverstripe-oauth answers /oauth/callback; a rule "oauth"
+        // of this module would come first and break signing in with Google & co.
+        $rules = \SilverStripe\Control\Director::config()->get('rules');
+        foreach ($rules as $pattern => $controller) {
+            if ($controller === OAuthController::class) {
+                $this->assertStringStartsNotWith('oauth', (string) $pattern);
+            }
+        }
+        $this->assertSame(OAuthController::class, $rules['mcp-oauth'] ?? null);
     }
 
     public function testRegistrationChecksRedirectUris(): void
